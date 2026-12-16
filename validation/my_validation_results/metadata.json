@@ -1,0 +1,15 @@
+{
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "numpy": "2.4.6",
+  "torch": "2.14.1+cpu",
+  "modern_robotics": "1.1.1",
+  "random_seed": 20261213,
+  "states_per_scenario": 42,
+  "source_sha256": {
+    "rnea_6dof.py": "7f9700ade11a838d60a81fc21db3b15acf2805f74c5bc061d0193a58a99c1ea8",
+    "run_6dof_experiments.py": "4873408e22c4f9eb45d14ec6297b4f8254f5644ead8a32730e8c76321555fdbd",
+    "validate_6dof.py": "0b726406fb9be559627bc4370e1072667858e63882e89a30d5133aca54e56c9f"
+  },
+  "notes": "Engineering tolerances chosen for this test; not universal. Independent dynamics reference uses same stated inertial model. FK only validates flange geometry, not COM/inertia provenance."
+}

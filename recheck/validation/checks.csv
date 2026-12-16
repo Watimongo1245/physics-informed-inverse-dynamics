@@ -1,0 +1,41 @@
+test,value,criterion,threshold,status
+FK: MDH flange vs manufacturer standard DH (max element error),1.1102230246251565e-16,<=,1e-10,PASS
+Motion transform vs explicit rotation/origin shift,8.881784197001252e-16,<=,1e-10,PASS
+Force transform and power invariance,1.7763568394002505e-15,<=,1e-10,PASS
+nominal COM inertia minimum eigenvalue,0.004095,>,0.0,PASS
+nominal inertia triangle minimum margin,0.000449999999999999,>,-1e-12,PASS
+nominal mass matrix symmetry,4.440892098500626e-16,<=,1e-10,PASS
+nominal mass matrix minimum eigenvalue,0.03043970390827412,>,0.0,PASS
+nominal independent mass matrix max error,8.881784197001252e-16,<=,1e-10,PASS
+nominal static gravity vs COM Jacobian,5.773159728050814e-15,<=,1e-09,PASS
+nominal static gravity vs potential gradient,5.828910687455391e-10,<=,1e-06,PASS
+nominal full dynamics vs independent Lagrange method (Nm),5.382041479151667e-10,<=,1e-06,PASS
+nominal full dynamics reference step-halving (Nm),5.561462401715289e-10,<=,1e-06,PASS
+nominal float32 full dynamics vs float64 reference (Nm),3.940807534519308e-06,<=,0.001,PASS
+nominal Modern Robotics independent library torque (Nm),1.0658141036401503e-14,<=,1e-09,PASS
+nominal Modern Robotics FK vs MDH,3.3306690738754696e-16,<=,1e-09,PASS
+mass+20 COM inertia minimum eigenvalue,0.004914,>,0.0,PASS
+mass+20 inertia triangle minimum margin,0.0005399999999999988,>,-1e-12,PASS
+mass+20 mass matrix symmetry,4.440892098500626e-16,<=,1e-10,PASS
+mass+20 mass matrix minimum eigenvalue,0.03652764468992896,>,0.0,PASS
+mass+20 independent mass matrix max error,1.3322676295501878e-15,<=,1e-10,PASS
+mass+20 static gravity vs COM Jacobian,8.881784197001252e-15,<=,1e-09,PASS
+mass+20 static gravity vs potential gradient,6.564739862824354e-10,<=,1e-06,PASS
+mass+20 full dynamics vs independent Lagrange method (Nm),5.821121362714621e-10,<=,1e-06,PASS
+mass+20 full dynamics reference step-halving (Nm),6.959721687849196e-10,<=,1e-06,PASS
+mass+20 float32 full dynamics vs float64 reference (Nm),7.509755497459025e-06,<=,0.001,PASS
+mass+20 Modern Robotics independent library torque (Nm),1.0658141036401503e-14,<=,1e-09,PASS
+mass+20 Modern Robotics FK vs MDH,3.3306690738754696e-16,<=,1e-09,PASS
+friction COM inertia minimum eigenvalue,0.004095,>,0.0,PASS
+friction inertia triangle minimum margin,0.000449999999999999,>,-1e-12,PASS
+friction mass matrix symmetry,4.440892098500626e-16,<=,1e-10,PASS
+friction mass matrix minimum eigenvalue,0.03043970390827412,>,0.0,PASS
+friction independent mass matrix max error,8.881784197001252e-16,<=,1e-10,PASS
+friction static gravity vs COM Jacobian,5.773159728050814e-15,<=,1e-09,PASS
+friction static gravity vs potential gradient,5.828910687455391e-10,<=,1e-06,PASS
+friction full dynamics vs independent Lagrange method (Nm),5.382041479151667e-10,<=,1e-06,PASS
+friction full dynamics reference step-halving (Nm),5.561471283499486e-10,<=,1e-06,PASS
+friction float32 full dynamics vs float64 reference (Nm),3.8399407458200585e-06,<=,0.001,PASS
+friction Modern Robotics independent library torque (Nm),1.0658141036401503e-14,<=,1e-09,PASS
+friction Modern Robotics FK vs MDH,3.3306690738754696e-16,<=,1e-09,PASS
+RK4 energy drift at dt=0.001 s (J),3.1938895972416503e-12,<=,1e-05,PASS

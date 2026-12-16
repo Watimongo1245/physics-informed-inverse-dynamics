@@ -1,0 +1,11 @@
+seed,test,trajectory_seed,states,position_outside,velocity_outside,acceleration_outside,any_outside
+0,ID,101,500,0,0,0,0
+0,OOD,202,500,0,0,150,150
+1,ID,102,500,0,0,0,0
+1,OOD,203,500,0,29,200,229
+2,ID,103,500,0,0,0,0
+2,OOD,204,500,0,0,148,148
+3,ID,104,500,0,0,0,0
+3,OOD,205,500,0,11,202,213
+4,ID,105,500,0,0,0,0
+4,OOD,206,500,0,2,124,126
