@@ -4,6 +4,17 @@ Jude Watimongo · MPhil in Mechatronics Engineering · Supervisor review · 17 D
 
 This is the numerical supplement for *Physics-Informed Learning for Robotic Manipulator Inverse Dynamics under Model Uncertainty: A Comparative Study*. The original experiment logs are the basis for Tables 4.1–4.8. The independent reruns are labelled separately. Use a freshly extracted copy and open a terminal in the folder containing this README.
 
+## Getting started
+The repository supports three levels of reproduction.
+
+1. Verify the archived evidence. Run python verify.py to check file integrity and the consistency of the supplied numerical records.
+
+2. Reproduce the reported results. Install the specified dependencies and run python reproduce.py to regenerate summary statistics, figures and numerical validation results. Run python check_tables.py to independently compare the archived manuscript values against the experimental records.
+
+3. Repeat the experiments. Run python complete_checks.py to retrain the principal models and repeat the supplementary comparisons. This is computationally intensive and may require several hours.
+
+Readers interested primarily in verifying the thesis results can complete the first two levels without retraining the neural networks.
+
 ## Check the submitted evidence
 
 The first command uses the Python standard library. It verifies SHA-256 fingerprints, validates the two sets of 40 numerical checks, reconstructs the historical weight choices and checks the coverage of the supplied replays. It does not train any networks.
@@ -91,4 +102,12 @@ The raw runners `sweep_run.py` and `sweep_sysid.py` write to the current directo
 
 ## Release notes
 
-This package has no public repository link or assigned DOI. For a future GitHub release, preserve the raw data and the manifest together. Check rights and any institutional restrictions before publication. The supplied Git attributes preserve the exact bytes of text files across operating systems. Re-run the integrity check after a fresh clone. A release tag or archival DOI can then identify the exact version referred to by the thesis.
+This repository accompanies the MPhil thesis Physics-Informed Learning for Robotic Manipulator Inverse Dynamics under Model Uncertainty: A Comparative Study, by Jude Watimongo, Ashesi University.
+
+The repository contains the experimental scripts, archived numerical results, supplementary validation evidence and utilities for reproducing the reported comparisons.
+
+Repository: https://github.com/Watimongo1245/physics-informed-inverse-dynamics
+
+Researchers reproducing or extending this work are encouraged to record the repository commit or release version used, together with their software environment.
+
+The original experimental records and subsequent numerical reruns are retained separately to preserve their provenance.
