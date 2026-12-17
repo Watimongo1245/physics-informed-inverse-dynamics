@@ -1,0 +1,7 @@
+{
+  "torch": "2.8.0+cpu",
+  "numpy": "2.3.5",
+  "python": "3.12.16",
+  "platform": "Windows",
+  "jobs": "2"
+}

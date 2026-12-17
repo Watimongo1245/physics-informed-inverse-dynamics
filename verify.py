@@ -39,10 +39,14 @@ def main():
     stability=rows('derived/omit_one_seed.csv')
     check(len(stability)==45 and all(q['same']=='True' for q in stability),'weight sensitivity')
     check(len(rows('derived/basis_by_seed.csv'))==135,'equal count comparison')
-    check(len(rows('recheck/spatial_comparison.csv'))==65,'spatial breakdown')
-    grid=rows('recheck/neural_comparison.csv')
-    fixed=rows('recheck/table_impact.csv')
-    check(len(fixed)==3 and {v['N'] for v in fixed}=={'50'} and len(grid)==90,'fixed-noise scope')
+    check(len(rows('completed/spatial_comparison.csv'))==140,'spatial breakdown')
+    for i in range(1,4):
+        k=f'S{i}_validation.npz'
+        check(sha(R/'completed'/k)==sha(R/'recheck'/k),k)
+    print('Spatial evaluations: 140. Original validation files retained: 3/3')
+    grid=rows('completed/neural_comparison.csv')
+    fixed=rows('completed/table_impact.csv')
+    check(len(fixed)==9 and {v['N'] for v in fixed}=={'50','200','1000'} and len(grid)==270,'fixed-noise scope')
     for v in fixed:
         b=[r for r in grid if r['scenario']==v['scenario'] and r['N']==v['N'] and r['kind']=='pinn']
         check(len(b)==20,'fixed grid')
@@ -54,7 +58,7 @@ def main():
         check(best==float(v['fixed_weight']),'fixed validation choice')
         check(abs(float(v['fixed_iid'])-med(sub(best),'iid'))<1e-8,'replay IID')
     print('Complete fixed-validation cells:',len(fixed),'/ 9. Changed choices:',sum(q['weight_changed']=='True' for q in fixed))
-    ct=rows('recheck/control_comparison.csv')
+    ct=rows('completed/control_comparison.csv')
     check(len(ct)==2*(len(grid)+93),'replay tracking count')
     check(len({(x['key'],x['gain']) for x in ct})==len(ct),'duplicate control records')
     for v in ct:
@@ -63,5 +67,7 @@ def main():
     check(len(rows('recheck/pendulum.csv'))==90,'pendulum')
     check(len(rows('recheck/spatial_optimiser.csv'))==40,'optimiser calls')
     check(len(rows('recheck/reference_sensitivity.csv'))==90,'duration and offset controls')
+    check(sum(q['nonfinite']=='True' or q['clipped']=='True' for q in ct)==0,'instrumented control flags')
+    print('Maximum absolute command (N m):',max(float(q['peak_command_nm']) for q in ct))
     print('All checks passed for the supplied scope.')
 if __name__=='__main__':main()

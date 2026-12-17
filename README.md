@@ -1,6 +1,6 @@
 # Inverse dynamics under model uncertainty
 
-Jude Watimongo · MPhil in Mechatronics Engineering · Supervisor review · 16 December 2026
+Jude Watimongo · MPhil in Mechatronics Engineering · Supervisor review · 17 December 2026
 
 This is the numerical supplement for *Physics-Informed Learning for Robotic Manipulator Inverse Dynamics under Model Uncertainty: A Comparative Study*. The original experiment logs are the basis for Tables 4.1–4.8. The independent reruns are labelled separately. Use a freshly extracted copy and open a terminal in the folder containing this README.
 
@@ -12,7 +12,7 @@ The first command uses the Python standard library. It verifies SHA-256 fingerpr
 python verify.py
 ```
 
-To rebuild the original summary statistics, plots and checks in a separate folder, use Anaconda Prompt. The commands below create an isolated environment if needed. The pinned versions describe the rerun environment. The original software versions were not available for every experiment.
+To rebuild the original summary statistics, plots and checks in a separate folder, use Anaconda Prompt. The commands below create an isolated environment if needed. The pinned versions describe the rerun environment. The original software versions were unavailable for some experiments.
 
 ```sh
 conda create -n watimongo-audit python=3.12 -y
@@ -47,25 +47,35 @@ The results go to `rebuilt/`. This command uses the historical CSVs and the pend
 
 The saved 2R validation datasets use NumPy state seed 777, a separate PyTorch noise seed 20261215 and Gaussian torque noise with a standard deviation of 0.1 N·m. All five training seeds use the same targets within a scenario. The recovered historical scores are sufficient to reproduce the original choices. The exact historical noise vectors were not archived.
 
-The supplied fixed-noise reruns cover N = 50 in S1, S2 and S3. Each includes all four nonzero physics weights and all five seeds. See `recheck/table_impact.csv` for a direct comparison of the affected entries of Tables 4.2–4.5, including both sets of scores. `fixed_validation.csv` gives every candidate median. `neural_comparison.csv` includes the MLP and residual fits, elapsed times and errors outside and inside the training box. The larger sample sizes retain their logged validation results. No conclusion about a change in selection is drawn for an untested sample size.
+### Completed comparison
 
-`recheck/control_comparison.csv` covers the three nominal models, all 90 archived identification fits and the 90 new 2R neural fits at N = 50 under each gain setting. The telemetry fields describe replayed commands, not recovered historical command traces. The original scores are supplied for comparison. `control_summary.csv` includes all weights. The plots use the fixed-validation primary choices. The raw command is measured before the ±100 N·m limit. A step counts as clipped if either component exceeds the limit. Non-finite rollouts are flagged separately from the 10 rad reporting cap. The timestep check in `derived/2r_control_analytic_sysid_timestep.csv` is a separate experiment.
+The completed audit covers all nine 2R validation grids, both controller settings for all 363 model evaluations and all 140 spatial evaluations. The original Chapter 4 tables remain the reference. Under fixed noise the same weights were selected in all nine cases. This establishes agreement of the selections across these two runs, without reconstructing the original noise or estimating performance on new training seeds.
 
-`recheck/reference_sensitivity.csv` contains 90 neural rollouts in S3 at N = 50 with the MLP, residual model and PINN at weight 10. Each paired comparison uses the same quintic path and a 3 s simulation. The move lasts 2 s in the reference case and 1.25 s in the faster case. The displaced case keeps the 2 s duration and adds (+0.05, −0.05) rad to the initial joint positions. Only one condition is varied per test.
+| Evidence | File | What to check |
+| --- | --- | --- |
+| Original and repeated PINN medians | `completed/table_impact.csv` | Largest absolute changes of 0.00080 N·m IID and 0.00737 N·m expanded. |
+| Four candidate weights at three sample sizes in each scenario | `completed/fixed_validation.csv`, `completed/neural_comparison.csv` | 36 candidate medians and 270 neural fits, including 180 PINN fits. |
+| Outside and overlap error for 2R | `derived/domains_2r.csv`, `derived/2r_strict_ood_analytic_sysid.csv`, `completed/neural_comparison.csv` | 1,766 outside and 234 inside. N = 0 is the deterministic nominal model. The primary flag identifies the selected PINN or a non-PINN comparator. |
+| Tracking | `completed/control_by_fit.csv`, `completed/control_comparison.csv`, `completed/control_summary.csv` | All 726 repeated rollouts completed. The peak pre-limit magnitude was 24.25 N·m. No steps exceeded ±100 N·m. The historical logs retained scalar errors only. |
+| Tracking figures | `completed/peak_torque.png`, `completed/tracking_checks.png` | Both gains and all sample sizes. Only the selected weight is plotted for PINNs. CSVs include every candidate. |
+| Spatial subsets | `completed/spatial_domains.csv`, `completed/spatial_comparison.csv` | 28 five-seed groups. Across the expanded trajectories, 866 of 2,500 states were outside. |
+| Platforms | `recheck/environment.json`, `completed/local_runtime.json`, `completed/provenance.txt` | Software records, source ZIP fingerprint and scope. |
 
-`recheck/spatial_optimiser.csv` and `spatial_coefficients.csv` report the two optimiser calls and fitted parameters for every Diff-SysID combination. The final gradient alone cannot reveal which stopping condition fired. The 5 × 5 crossed comparison varies training and test seeds separately for these fits. The reported spread is the median of five conditional population standard deviations. `spatial_domains.csv` reports strict outside and overlap results for all analytical and Diff-SysID cases, with the five neural configurations replayed under omitted friction at N = 200. The two subgroup RMSEs recombine through weighted mean squares for each seed. The medians of the subgroups cannot be combined this way.
+The initial Linux results in `recheck/` are included in the completed set. Do not add their row counts to the completed counts. For 2R, the combined files retain the 90 N = 50 neural fits and their controller records, plus records for three nominal models and 90 stored identification fits. Windows supplied 180 additional neural fits at N = 200 and 1,000 and their controller records. For 6-DOF, the combined files retain 40 analytical and identification records and 25 N = 200 neural fits under omitted friction. Windows supplied 75 additional neural fits. Independent state and trajectory test sets differ across spatial seeds. For each run, the two subgroup mean squared errors recombine with their state counts before taking the square root. Medians do not obey this identity.
 
-## Finish the missing reruns only
+The 90 duration and initial-offset rollouts in `recheck/reference_sensitivity.csv` and 54 time-step checks in `derived/2r_control_analytic_sysid_timestep.csv` are separate sensitivity tests. Each duration and offset comparison keeps the same endpoints. The faster move takes 1.25 s in place of 2 s. The displaced start adds (+0.05, −0.05) rad at the original duration. The two optimiser calls for all 20 identification fits are recorded in `recheck/spatial_optimiser.csv`. The crossed comparison in `recheck/crossed_scores.csv` varies training and evaluation seeds separately.
 
-Activate the environment above, then use the following command from the folder containing this file.
+### Recheck the combined results without training
+
+With the packages installed, run the following command.
 
 ```sh
-python remaining.py
+python audit_completion.py --regenerate --export
 ```
 
-This creates `extension/`, copies the existing scores and controller records, and fits the missing larger 2R samples and remaining 6-DOF neural models. It preserves the submitted records. Use the same command to resume after a normal interruption. Leave the prompt open and allow several hours. The 2R selections and controls are summarised before the remaining spatial fits start. The final file is `extension/extension_results.zip`. Check the `weight_changed` column of `table_impact.csv` before revising the text or the tables.
+This compares the combined files against the archived logs and retained baseline subsets, recalculates weight selection and checks paired tracking records, state counts and subgroup errors. It regenerates the validation data from the recorded seeds and writes `rebuilt/domains_2r.csv`. The script checks numerical records. It cannot recover original network weights or the historical command traces.
 
-This extension combines the submitted N = 50 fits and existing identification checks with new local runs. At N = 200 and 1,000, all 2R neural fits are local. The 6-DOF neural fits under omitted friction at N = 200 come from the supplied recheck. All other spatial neural fits are local. Runtime details for the two sources are in `recheck/environment.json` and `extension/local_runtime.json`. The validation input arrays are checked against the stored values before training. To repeat every fit in a single environment, use the alternative below.
+The supplied combined results were generated with `python remaining.py`. That command is retained for optional reproduction from the earlier subset. It creates a local `extension/` directory and may take several hours. No additional fitting is needed to review this package.
 
 ## Optional full training run
 
@@ -75,7 +85,7 @@ The computationally intensive command below repeats the training on this machine
 python complete_checks.py
 ```
 
-The command runs the full 2R grid, both controllers, the motion sensitivity, pendulum, spatial identification, all spatial neural configurations, crossed tests and loss traces. The 2R fit code starts from the original script, replacing the validation targets before scoring. The spatial neural loop uses the archived fit function. Compare `rerun/table_impact.csv` with Table 4.5 and examine `rerun/control_comparison.csv` and `rerun/spatial_domains.csv`. The training scripts save newly computed weights locally for control evaluation. The distributed ZIP stores metrics and validation arrays. Trained weights are excluded to keep the archive small.
+The command runs the full 2R grid, both gain settings, the motion sensitivity, pendulum, spatial identification, all spatial neural configurations, crossed tests and loss traces. The 2R fit code starts from the original script, replacing the validation targets before scoring. The spatial neural loop uses the archived fit function. Compare `rerun/table_impact.csv` with Table 4.5 and examine `rerun/control_comparison.csv` and `rerun/spatial_domains.csv`. The training scripts save newly computed weights locally for control evaluation. The distributed ZIP stores metrics and validation arrays. Trained weights are excluded to keep the archive small.
 
 The raw runners `sweep_run.py` and `sweep_sysid.py` write to the current directory. Use the wrapper above to protect the archived data. For the separate historical spatial diagnostic, copy the four Python files from `validation/` beginning with `rnea_` or `run_` into a clean folder and run `python run_6dof_res_friction_diag.py`. Its new results go to `sweeps/`.
 

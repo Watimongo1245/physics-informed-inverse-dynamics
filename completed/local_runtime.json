@@ -1,0 +1,6 @@
+{
+  "python": "3.12.16",
+  "torch": "2.8.0+cpu",
+  "numpy": "2.3.5",
+  "platform": "Windows-11-10.0.26300-SP0"
+}

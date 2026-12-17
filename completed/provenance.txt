@@ -1,0 +1,4 @@
+Source file  extension_results.zip
+Source SHA-256  552d33cb859534418e9d698ea7477e7b72475889798d50f197d56635186ee3db
+The 20 files alongside this note are byte-for-byte copies of the submitted extension.
+The source ZIP contains summaries and validation inputs. Model checkpoints were not included.
